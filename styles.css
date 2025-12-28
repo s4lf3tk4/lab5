@@ -1,0 +1,162 @@
+/* Собственные стили для лабораторной работы */
+
+/* Стили для меню jQuery */
+#jquery-menu ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#jquery-menu > ul > li {
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+}
+
+#jquery-menu ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+#jquery-menu ul li a:hover {
+    background-color: rgba(220, 53, 69, 0.8);
+    transform: translateY(-2px);
+}
+
+#jquery-menu ul ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #343a40;
+    min-width: 200px;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+#jquery-menu ul ul li {
+    display: block;
+}
+
+#jquery-menu ul li:hover > ul {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Стили для выделения разделов */
+.highlighted {
+    background-color: rgba(255, 193, 7, 0.2) !important;
+    transition: background-color 0.5s ease;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+.content-article, .content-section {
+    transition: background-color 0.5s ease;
+}
+
+/* Стили для таблицы */
+.table th.sortable-column {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.table th.sortable-column:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.table th.sortable-column::after {
+    content: '🔍';
+    opacity: 0;
+    margin-left: 5px;
+    transition: opacity 0.3s ease;
+}
+
+.table th.sortable-column:hover::after {
+    opacity: 1;
+}
+
+.table td.column-highlighted {
+    box-shadow: inset 0 0 10px rgba(220, 53, 69, 0.5);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Стили для aside элементов */
+.aside-element {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.aside-element:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.aside-element.expanded {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90% !important;
+    max-width: 600px !important;
+    z-index: 10000 !important;
+    background-color: #343a40 !important;
+    color: white !important;
+    animation: expandAnimation 0.5s ease;
+}
+
+.aside-element.expanded .card-body {
+    font-size: 1.5rem;
+    transition: font-size 0.5s ease;
+}
+
+@keyframes expandAnimation {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Анимация для логотипа */
+.logo {
+    transition: opacity 0.5s ease;
+}
+
+/* Форма валидации */
+.was-validated .form-control:invalid {
+    border-color: #dc3545;
+}
+
+.was-validated .form-control:valid {
+    border-color: #28a745;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    #jquery-menu > ul > li {
+        display: block;
+        margin: 5px 0;
+    }
+    
+    #jquery-menu ul ul {
+        position: static;
+        width: 100%;
+    }
+}
